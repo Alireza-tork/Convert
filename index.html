@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        justify-content: center;
+        align-items: center;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+        font-size: 36px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    /* فرم */
+    form {
+        background-color: #fff;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 90%;
+        max-width: 400px;
+    }
+
+    label {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: #555;
+    }
+
+    #meter {
+        width: 80%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        outline: none;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    #meter:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+    }
+
+    /* دکمه‌ها */
+    .calc {
+        padding: 10px 20px;
+        margin: 5px;
+        font-size: 16px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .calc:hover {
+        background-color: #45a049;
+        transform: scale(1.05);
+    }
+
+    .calc:active {
+        transform: scale(0.95);
+    }
+
+    /* کانتینر دکمه‌ها */
+    form div {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* نتیجه */
+    #result {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        text-align: center;
+        background-color: #f0f9f0;
+        padding: 10px 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        min-width: 200px;
+    }
+
+    /* ریسپانسیو */
+    @media (max-width: 500px) {
+        form {
+            padding: 20px;
+        }
+
+        #meter {
+            width: 100%;
+        }
+    }
+    </style>
+</head>
+
+<body>
+    <h1>convert</h1>
+    <form action="">
+        <label for="meter">meter</label>
+        <input id="meter" type="number" placeholder="مقدار را وارد کنید">
+
+        <div>
+            <button class="calc" onclick="convert('cm')">cm</button>
+            <button class="calc" onclick="convert('mm')">mm</button>
+            <button class="calc" onclick="convert('inch')">inch</button>
+        </div>
+    </form>
+    <p id="result"></p>
+
+    <script>
+        function convert(unit) {
+            event.preventDefault()
+
+            let meter = document.querySelector('#meter').value
+            let result = document.querySelector('#result')
+
+            if (isNaN(meter)) {
+                result.innerText="⚠️ لطفاً مقدار متر را وارد کنید."
+                return
+            }
+            
+            let converted
+            
+            if (unit=='cm') {
+             converted=meter*100   
+            } else if (unit=='mm'){
+             converted=meter*1000   
+            } else if (unit=='inch'){
+             converted=meter*39.3701   
+            }
+
+            result.innerText= `متر برابر است با ${converted.toFixed(2)} ${unit}`
+        }
+    </script>
+</body>
+
+</html>
